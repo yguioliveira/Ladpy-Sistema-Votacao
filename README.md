@@ -1,119 +1,45 @@
-# 🗳️ LADPY - Sistema de Votação Segura
+# Ladpy · Simulador de votação
 
-Projeto acadêmico desenvolvido durante a graduação em Engenharia de Software na Pontifícia Universidade Católica de Campinas (PUC Campinas).
+Projeto Integrador I de Engenharia de Software da **PUC-Campinas**, concluído no primeiro semestre de 2026. O Ladpy é uma aplicação de terminal em **Python e MySQL** que simula uma eleição, do cadastro dos eleitores à apuração.
 
-O LADPY é um sistema de votação eletrônica desenvolvido com foco na organização, segurança e integridade do processo eleitoral, permitindo o gerenciamento da votação, autenticação dos responsáveis, auditoria dos eventos e apuração dos resultados.
+## Como a votação funciona
 
----
+- **Gerenciamento.** Cadastra, consulta, edita e remove eleitores. A lista de candidatos vem do banco.
+- **Abertura e votação.** Um mesário abre a urna e emite a zerézima. O sistema valida a identificação do eleitor, registra votos em candidatos ou votos nulos e gera um protocolo.
+- **Encerramento e apuração.** Depois do fechamento, o sistema apresenta boletim de urna, comparecimento e totais por partido. A auditoria reúne registros de ocorrências e protocolos para conferência.
 
-## 🎯 Objetivo
+## Como o código está organizado
 
-Desenvolver uma solução capaz de simular um processo eleitoral seguro e controlado, aplicando validações, mecanismos de auditoria e integração com banco de dados para garantir a confiabilidade das operações realizadas durante a votação.
+| Caminho | O que contém |
+| --- | --- |
+| [`main.py`](main.py) e [`menus/`](menus/) | Ponto de entrada e navegação pelo terminal. |
+| [`database/`](database/) | Conexão MySQL, cadastro, operações da urna, consultas de apuração e modelagem SQL. |
+| [`utils/`](utils/) | Validação de documentos, cifra de Hill, entrada de dados e registros de ocorrências. |
 
----
+O script SQL define tabelas para eleitores, candidatos, votos, ocorrências e estado da urna. O registro do voto e a atualização do status do eleitor são confirmados na mesma transação. A cifra de Hill faz parte do exercício acadêmico. Use os dados de demonstração em um ambiente local.
 
-## 👥 Equipe
+## Executar localmente
 
-Projeto desenvolvido em grupo com 5 integrantes.
+Você precisa de **Python 3**, **MySQL** e uma conta local com acesso ao banco do projeto.
 
----
+1. Clone o repositório e crie um ambiente virtual.
 
-## 🚀 Tecnologias utilizadas
+   ```bash
+   git clone https://github.com/yguioliveira/Ladpy-Sistema-Votacao.git
+   cd Ladpy-Sistema-Votacao
+   python -m venv .venv
+   ```
 
-- Python 3
-- MySQL
-- MySQL Workbench
-- VS Code
-- Git e GitHub
+   Ative o ambiente com `.\.venv\Scripts\Activate.ps1` no PowerShell ou `source .venv/bin/activate` no Linux e no macOS. Depois, execute `python -m pip install -r requirements.txt`.
 
----
+2. Execute [`database/banco_de_dados.sql`](database/banco_de_dados.sql) no cliente MySQL ou no MySQL Workbench para criar o banco `projetointegrador_db` e carregar os registros de demonstração.
+3. Copie [`database/.env.example`](database/.env.example) para `.env` na raiz do projeto. Preencha `DB_HOST`, `DB_USER`, `DB_PASSWORD` e `DB_NAME` com a configuração local.
+4. Na raiz do repositório, rode `python main.py`. Use **Gerenciamento** para consultar os cadastros e **Votação** para abrir a urna, acessar a auditoria ou ver os resultados.
 
-## ✨ Funcionalidades
+## Equipe e minha contribuição
 
-### 🗳️ Gerenciamento da votação
-- Abertura da votação;
-- Fechamento da votação;
-- Controle do status da eleição;
-- Execução da zerézima;
-- Limpeza de votos anteriores.
+O projeto foi desenvolvido por **Guilherme Lima de Oliveira, Kevin Eziquiel Lima, Luca Meira Altoé, Murilo Xavier Sarra da Cunha e Pedro Henrique de Oliveira Frigeri**.
 
-### 🔐 Segurança e autenticação
-- Autenticação do mesário;
-- Validação de credenciais;
-- Dupla verificação da chave de acesso;
-- Confirmação das operações críticas.
+Trabalhei na navegação dos menus, na abertura e no encerramento da votação e nos registros de auditoria. Também contribuí com o boletim de urna e com a organização do script SQL.
 
-### 📋 Auditoria
-- Registro de logs de ocorrência;
-- Consulta de protocolos gerados;
-- Exibição das ações realizadas;
-- Apoio à verificação da integridade do processo eleitoral.
-
-### 📊 Resultados e apuração
-- Boletim de urna;
-- Consulta de votos por partido;
-- Controle de comparecimento;
-- Validação da consistência dos resultados.
-
----
-
-## 🧠 Conceitos aplicados
-
-Durante o desenvolvimento deste projeto foram aplicados conceitos importantes de Engenharia de Software, como:
-
-- Autenticação e validação de credenciais;
-- Controle do ciclo de vida da votação;
-- Registro e auditoria de eventos;
-- Integridade do processo eleitoral;
-- Manipulação e consultas em banco de dados MySQL;
-- Testes e validação das funcionalidades implementadas;
-- Desenvolvimento colaborativo em equipe;
-- Organização modular das responsabilidades do sistema.
-
----
-
-## 👨‍💻 Minha participação
-
-Fui responsável pelo desenvolvimento da navegação entre o menu principal, o módulo de gerenciamento e o módulo de votação, estruturando os submenus e o acesso às funcionalidades do sistema.
-
-Implementei a abertura da votação, incluindo a autenticação do mesário, validação das credenciais, execução da zerézima, limpeza dos votos anteriores e atualização do status da votação para aberta.
-
-Também desenvolvi o processo de fechamento da votação, realizando a validação do mesário, confirmação do encerramento, dupla verificação da chave de acesso e atualização do status para fechada.
-
-Fiquei responsável pela integração das opções do menu de votação, conectando funcionalidades como abertura da votação, auditoria, consulta de resultados e retorno ao menu principal.
-
-Implementei a funcionalidade de auditoria do sistema, incluindo o registro e exibição de logs de ocorrência, consulta dos protocolos gerados e apoio à verificação da integridade do processo eleitoral.
-
-Além disso, participei em conjunto com a equipe na implementação dos resultados da votação, contribuindo com testes, validação das consultas ao banco de dados e conferência do boletim de urna, votos por partido, comparecimento e consistência das informações apresentadas.
-
----
-
-## ▶️ Como executar
-
-1. Clone este repositório:
-
-```bash
-git clone https://github.com/yguioliveira/Ladpy-Sistema-Votacao.git
-```
-
-2. Configure o banco de dados MySQL utilizando os scripts fornecidos no projeto.
-
-3. Abra o projeto no VS Code.
-
-4. Execute o arquivo principal da aplicação utilizando Python.
-
-5. Utilize as credenciais cadastradas para acessar as funcionalidades do sistema.
-
----
-
-## 🎓 Contexto acadêmico
-
-Projeto desenvolvido como atividade acadêmica do curso de Engenharia de Software da Pontifícia Universidade Católica de Campinas (PUC Campinas).
-
----
-
-## 📚 Aprendizados
-
-Este projeto contribuiu significativamente para o desenvolvimento de habilidades relacionadas à construção de sistemas críticos, autenticação de usuários, auditoria de operações, validação de dados, integração com banco de dados e trabalho colaborativo em equipe.
-
-A experiência também reforçou a importância da integridade das informações e da confiabilidade dos processos em aplicações que exigem elevado nível de controle e rastreabilidade.
+[Licença MIT](LICENSE)
